@@ -48,9 +48,11 @@ for i in range(model.nsensor):
         f"type={sensor_type.name}",
         f"dim={model.sensor_dim[i]}",
         f"address={model.sensor_adr[i]}",
-        print("\n=== RIGHT ANKLE ===")
-		print("qpos index:", env.ankle_qpos)
-		print("qvel index:", env.ankle_qvel)
-		print("Exo_R actuator:", env.exo_r_id)
-		print("Timestep:", model.opt.timestep)
     )
+
+
+print("\n=== RIGHT ANKLE ===")
+print("qpos index:", env.ankle_qpos["r"])
+print("qvel index:", env.ankle_qvel["r"])
+print("Exo_R actuator:", env.exo_ids["r"])
+print("Timestep:", model.opt.timestep)
