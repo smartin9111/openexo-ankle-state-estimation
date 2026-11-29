@@ -1,0 +1,25 @@
+[project]
+name = "openexo-project-ai4"
+version = "0.2.0"
+description = "Modular perception and control experiments for OpenExo in MyoAssist"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "MyoAssist @ git+https://github.com/neumovelab/myoassist.git@b1baf69da59dc6728515d0977cbc8fbf00b9225a",
+    # evaluation / reporting / video (most are already pulled in by MyoAssist; listed explicitly)
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "imageio",
+    "imageio-ffmpeg",
+    "pillow",
+]
+
+[tool.uv]
+override-dependencies = [
+    "mujoco>=3.4,<3.5",
+    "dm-control==1.0.36",
+]
+# macOS 13 (Ventura): torch wheels exist only up to 2.11, 2.12+ needs macOS 14
+constraint-dependencies = [
+    "torch<2.12",
+]

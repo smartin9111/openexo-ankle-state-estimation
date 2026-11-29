@@ -1,0 +1,28 @@
+{
+  "peak": 0.3,
+  "train_perception": "p3_aware",
+  "timesteps": 2000000,
+  "n_envs": 12,
+  "effort_scale": 9.251992329002416,
+  "plantarflexor_scale": 0.7252056360362338,
+  "reward": "mix",
+  "pf_weight": 0.5,
+  "smooth_penalty": 0.0,
+  "alive_bonus": 1.0,
+  "exo_penalty": 0.05,
+  "fall_penalty": 5.0,
+  "conditions": "nominal,noisy,dropout,delay",
+  "episode_steps": 300,
+  "seed": 2,
+  "ekf_tuned": false,
+  "session": "/work/ai4_test_train/openexo-project-ai4/assets/walking_policy",
+  "train_seconds": 6349.2,
+  "check": {
+    "exo_off": 9.224709666034958,
+    "exo_off_plantarflexor": 0.7122594557800571,
+    "policy": 9.222659543679288,
+    "policy_plantarflexor": 0.6333780569480182,
+    "change_pct": -0.02222424802395391,
+    "plantarflexor_change_pct": -11.074812442559862
+  }
+}
