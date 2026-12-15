@@ -405,6 +405,8 @@ caused by the perception (command minus the command the same controller gives on
 Output: `figures/signals_<condition>_<window>s.png`, `tables/signal_summary.csv` (errors inside the window), `tables/cycle_period.csv`.
 The run folder must be one that stored logs (no `--no-logs`).
 
+`scripts/signal_figs_sensors.py` plots, for one condition and evaluation seed, the signals of the episodes themselves (encoder and force measurements, estimated and true angle and stance, command and the command of the same controller for the true state; no separate oracle rollout): either P1, P2 and P3 with one controller (`--controller c1_gait`, the report's Fig. 3) or one estimator with C1, C2 and C3 (`--perception p3_aware`).
+
 ## Reproducing the report
 
 Re-evaluating the saved weights reproduces the evaluation numbers; **retraining** (P2, P3, C3) gives different numbers because

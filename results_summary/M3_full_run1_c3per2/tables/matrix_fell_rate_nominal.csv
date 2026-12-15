@@ -1,0 +1,4 @@
+perception \ controller,c1_gait,c2_impedance,c3_ppo
+p1_ekf,0 ± 0,0 ± 0,0.3 ± 0.48
+p2_tcn,0 ± 0,0 ± 0,0.1 ± 0.32
+p3_aware,0 ± 0,0 ± 0,0.3 ± 0.48

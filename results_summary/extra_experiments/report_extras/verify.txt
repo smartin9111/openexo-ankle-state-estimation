@@ -1,0 +1,151 @@
+
+=== PPO training seeds (Table VI)  (results/c3_seeds5) ===
+condition       vs         what       report     data
+nominal         p2_tcn     P3 mean    41.700   41.667  OK  
+nominal         p2_tcn     mean       45.000   45.000  OK  
+nominal         p2_tcn     better      3.000    3.000  OK  
+nominal         p2_tcn     p           1.000    1.000  OK  
+nominal         p1_ekf     P3 mean    41.700   41.667  OK  
+nominal         p1_ekf     mean       38.300   38.333  OK  
+nominal         p1_ekf     better      2.000    2.000  OK  
+nominal         p1_ekf     p           1.000    1.000  OK  
+nominal         p1_ekf_v2  P3 mean    41.700   41.667  OK  
+nominal         p1_ekf_v2  mean       48.300   48.333  OK  
+nominal         p1_ekf_v2  better      3.000    3.000  OK  
+nominal         p1_ekf_v2  p           0.500    0.500  OK  
+noisy           p2_tcn     P3 mean    51.700   51.667  OK  
+noisy           p2_tcn     mean       38.300   38.333  OK  
+noisy           p2_tcn     better      1.000    1.000  OK  
+noisy           p2_tcn     p           0.190    0.188  OK  
+noisy           p1_ekf     P3 mean    51.700   51.667  OK  
+noisy           p1_ekf     mean       61.700   61.667  OK  
+noisy           p1_ekf     better      2.000    2.000  OK  
+noisy           p1_ekf     p           0.620    0.625  OK  
+noisy           p1_ekf_v2  P3 mean    51.700   51.667  OK  
+noisy           p1_ekf_v2  mean       76.700   76.667  OK  
+noisy           p1_ekf_v2  better      4.000    4.000  OK  
+noisy           p1_ekf_v2  p           0.125    0.125  OK  
+dropout         p2_tcn     P3 mean    50.000   50.000  OK  
+dropout         p2_tcn     mean       56.700   56.667  OK  
+dropout         p2_tcn     better      3.000    3.000  OK  
+dropout         p2_tcn     p           0.840    0.844  OK  
+dropout         p1_ekf     P3 mean    50.000   50.000  OK  
+dropout         p1_ekf     mean       48.300   48.333  OK  
+dropout         p1_ekf     better      3.000    3.000  OK  
+dropout         p1_ekf     p           1.000    1.000  OK  
+dropout         p1_ekf_v2  P3 mean    50.000   50.000  OK  
+dropout         p1_ekf_v2  mean       58.300   58.333  OK  
+dropout         p1_ekf_v2  better      3.000    3.000  OK  
+dropout         p1_ekf_v2  p           0.690    0.688  OK  
+delay           p2_tcn     P3 mean    50.000   50.000  OK  
+delay           p2_tcn     mean       55.000   55.000  OK  
+delay           p2_tcn     better      3.000    3.000  OK  
+delay           p2_tcn     p           0.750    0.750  OK  
+delay           p1_ekf     P3 mean    50.000   50.000  OK  
+delay           p1_ekf     mean       90.000   90.000  OK  
+delay           p1_ekf     better      6.000    6.000  OK  
+delay           p1_ekf     p           0.031    0.031  OK  
+delay           p1_ekf_v2  P3 mean    50.000   50.000  OK  
+delay           p1_ekf_v2  mean       71.700   71.667  OK  
+delay           p1_ekf_v2  better      4.000    4.000  OK  
+delay           p1_ekf_v2  p           0.250    0.250  OK  
+harsh           p2_tcn     P3 mean    43.300   43.333  OK  
+harsh           p2_tcn     mean       40.000   40.000  OK  
+harsh           p2_tcn     better      3.000    3.000  OK  
+harsh           p2_tcn     p           0.910    0.906  OK  
+harsh           p1_ekf     P3 mean    43.300   43.333  OK  
+harsh           p1_ekf     mean       95.000   95.000  OK  
+harsh           p1_ekf     better      6.000    6.000  OK  
+harsh           p1_ekf     p           0.031    0.031  OK  
+harsh           p1_ekf_v2  P3 mean    43.300   43.333  OK  
+harsh           p1_ekf_v2  mean       90.000   90.000  OK  
+harsh           p1_ekf_v2  better      6.000    6.000  OK  
+harsh           p1_ekf_v2  p           0.031    0.031  OK  
+all conditions  p2_tcn     P3 mean    47.300   47.333  OK  
+all conditions  p2_tcn     mean       47.000   47.000  OK  
+all conditions  p2_tcn     better      2.000    2.000  OK  
+all conditions  p2_tcn     p           1.000    1.000  OK  
+all conditions  p1_ekf     P3 mean    47.300   47.333  OK  
+all conditions  p1_ekf     mean       66.700   66.667  OK  
+all conditions  p1_ekf     better      5.000    5.000  OK  
+all conditions  p1_ekf     p           0.062    0.062  OK  
+all conditions  p1_ekf_v2  P3 mean    47.300   47.333  OK  
+all conditions  p1_ekf_v2  mean       69.000   69.000  OK  
+all conditions  p1_ekf_v2  better      6.000    6.000  OK  
+all conditions  p1_ekf_v2  p           0.031    0.031  OK  
+-> all numbers agree
+
+=== PPO seeds: range of the fall rate over the seeds (results/c3_seeds5) ===
+dropout  p2_tcn     min    20  max   100   report: TCN dropout 20 to 100
+harsh    p3_aware   min     0  max    70   report: P3 harsh 0 to 70
+nominal  p1_ekf     min    30  max    50   report: nominal 10 to 80 (any estimator)
+nominal  p2_tcn     min    10  max    70   report: 
+nominal  p3_aware   min    30  max    70   report: 
+noisy    p3_aware   min    30  max    80   report: 
+
+=== network seeds (Table VII)  (results/net_seeds_c3) ===
+condition       vs         what       report     data
+nominal         p2_tcn     P3 mean    50.000   50.000  OK  
+nominal         p2_tcn     mean       46.700   46.667  OK  
+nominal         p2_tcn     better      2.000    2.000  OK  
+nominal         p2_tcn     p           1.000    1.000  OK  
+nominal         p1_ekf     P3 mean    50.000   50.000  OK  
+nominal         p1_ekf     better      0.000    0.000  OK  
+nominal         p1_ekf     p           0.120    0.125  OK  
+noisy           p2_tcn     P3 mean    50.000   50.000  OK  
+noisy           p2_tcn     mean       53.300   53.333  OK  
+noisy           p2_tcn     better      3.000    3.000  OK  
+noisy           p2_tcn     p           0.940    0.938  OK  
+noisy           p1_ekf     P3 mean    50.000   50.000  OK  
+noisy           p1_ekf     better      4.000    4.000  OK  
+noisy           p1_ekf     p           0.560    0.562  OK  
+dropout         p2_tcn     P3 mean    55.000   55.000  OK  
+dropout         p2_tcn     mean       50.000   50.000  OK  
+dropout         p2_tcn     better      4.000    4.000  OK  
+dropout         p2_tcn     p           0.880    0.875  OK  
+dropout         p1_ekf     P3 mean    55.000   55.000  OK  
+dropout         p1_ekf     better      2.000    2.000  OK  
+dropout         p1_ekf     p           0.560    0.562  OK  
+delay           p2_tcn     P3 mean    41.700   41.667  OK  
+delay           p2_tcn     mean       60.000   60.000  OK  
+delay           p2_tcn     better      5.000    5.000  OK  
+delay           p2_tcn     p           0.250    0.250  OK  
+delay           p1_ekf     P3 mean    41.700   41.667  OK  
+delay           p1_ekf     better      6.000    6.000  OK  
+delay           p1_ekf     p           0.031    0.031  OK  
+harsh           p2_tcn     P3 mean    31.700   31.667  OK  
+harsh           p2_tcn     mean       63.300   63.333  OK  
+harsh           p2_tcn     better      5.000    5.000  OK  
+harsh           p2_tcn     p           0.125    0.125  OK  
+harsh           p1_ekf     P3 mean    31.700   31.667  OK  
+harsh           p1_ekf     better      6.000    6.000  OK  
+harsh           p1_ekf     p           0.031    0.031  OK  
+all conditions  p2_tcn     P3 mean    45.700   45.667  OK  
+all conditions  p2_tcn     mean       54.700   54.667  OK  
+all conditions  p2_tcn     better      4.000    4.000  OK  
+all conditions  p2_tcn     p           0.530    0.531  OK  
+all conditions  p1_ekf     P3 mean    45.700   45.667  OK  
+all conditions  p1_ekf     better      5.000    5.000  OK  
+all conditions  p1_ekf     p           0.062    0.062  OK  
+-> all numbers agree
+
+=== network seeds: range of the fall rate over the seeds (results/net_seeds_c3) ===
+harsh    p2_tcn     min    10  max   100   report: P2 combined 10 to 100
+noisy    p3_aware   min    10  max   100   report: P3 noisy 10 to 100
+
+=== C1 network seeds, all conditions: P3 / P2 mean, p ===
+P3 mean     4.000    4.000  OK  
+P2 mean     2.000    2.000  OK  
+p           0.160    0.156  OK  
+
+=== C2 network seeds, all conditions: P3 / P2 mean, p ===
+P3 mean     5.000    5.000  OK  
+P2 mean     5.700    5.667  OK  
+p           0.810    0.812  OK  
+
+=== M1: P3 with the oracle-trained C3 (results/full_run1), fall % ===
+nominal     100    100  OK  
+noisy        90     90  OK  
+dropout      90     90  OK  
+delay        70     70  OK  
+harsh        80     80  OK  

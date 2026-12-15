@@ -1,0 +1,307 @@
+{
+  "created": "2026-11-16 14:29:21",
+  "updated": "2026-11-16 14:59:48",
+  "steps": [
+    {
+      "argv": [
+        "./scripts/run_matrix.py",
+        "--env",
+        "sim",
+        "--session",
+        "./assets/walking_policy",
+        "--out",
+        "./results/full_run1_c3per",
+        "--conditions",
+        "nominal,noisy,dropout,delay,harsh",
+        "--seeds",
+        "10",
+        "--steps",
+        "600",
+        "--peak",
+        "0.3",
+        "--p2-weights",
+        "weights/full_run1/p2_tcn.pt",
+        "--p3-dir",
+        "./results/full_run1/weights",
+        "--c3-weights",
+        "weights/full_run1/c3_ppo.zip",
+        "--c3-weights-pattern",
+        "weights/full_run1/c3_{perception}.zip"
+      ],
+      "time": "2026-11-16 14:29:21"
+    },
+    {
+      "argv": [
+        "scripts/analyze_matrix.py",
+        "results/full_run1_c3per"
+      ],
+      "time": "2026-11-16 14:59:48"
+    }
+  ],
+  "project_git": "90ddd2b0d196a3a7d1bbf5774b94569bd7569c8f (+uncommitted changes)",
+  "simulator_git": "90ddd2b0d196a3a7d1bbf5774b94569bd7569c8f (+uncommitted changes)",
+  "versions": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.0-211.74.2.el10_2.x86_64-x86_64-with-glibc2.39",
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "torch": "2.10.0+cu128",
+    "stable_baselines3": "2.9.2",
+    "mujoco": "3.4.0",
+    "gymnasium": "0.29.1"
+  },
+  "config": {
+    "env": "sim",
+    "conditions": [
+      "nominal",
+      "noisy",
+      "dropout",
+      "delay",
+      "harsh"
+    ],
+    "seeds": 10,
+    "steps": 600,
+    "peak": 0.3,
+    "perceptions": [
+      "oracle",
+      "p1_ekf",
+      "p2_tcn",
+      "p3_aware"
+    ],
+    "controllers": [
+      "c0_zero",
+      "c1_gait",
+      "c2_impedance",
+      "c3_ppo"
+    ],
+    "condition_definitions": {
+      "nominal": {
+        "encoder_std": 0.03
+      },
+      "noisy": {
+        "encoder_std": 0.08,
+        "force_noise_std": 30.0
+      },
+      "dropout": {
+        "encoder_std": 0.03,
+        "dropout_probability": 0.03,
+        "dropout_burst_steps": 5
+      },
+      "delay": {
+        "encoder_std": 0.03,
+        "delay_steps": 3
+      },
+      "harsh": {
+        "encoder_std": 0.06,
+        "force_noise_std": 20.0,
+        "dropout_probability": 0.03,
+        "dropout_burst_steps": 5,
+        "delay_steps": 2
+      }
+    }
+  },
+  "weights": {
+    "weights/full_run1/p3_c3_ppo.pt": {
+      "sha256": "164948a51e6c",
+      "bytes": 70623,
+      "meta": {
+        "kind": "control_aware",
+        "controller": "c3_ppo",
+        "peak": 0.3,
+        "trained_on": "sim",
+        "val": {
+          "angle_rmse": 0.04480266934512248,
+          "velocity_rmse": 1.067769379960538,
+          "stance_acc": 0.9378274055693411
+        },
+        "gates": {
+          "ankle_encoder": 0.3251660168170929,
+          "foot_force_own": 0.1928573101758957,
+          "foot_force_contra": 0.1612415611743927,
+          "exo_command": 0.1269507110118866
+        },
+        "steps": 4000,
+        "episodes": 150,
+        "seed": 0
+      }
+    },
+    "weights/full_run1/c3_ppo.zip": {
+      "sha256": "d11312fbee29",
+      "bytes": 157750,
+      "meta": {
+        "peak": 0.3,
+        "train_perception": "oracle",
+        "timesteps": 2000000,
+        "n_envs": 16,
+        "effort_scale": 9.251992329002416,
+        "plantarflexor_scale": 0.7252056360362338,
+        "reward": "mix",
+        "pf_weight": 0.5,
+        "smooth_penalty": 0.0,
+        "alive_bonus": 1.0,
+        "exo_penalty": 0.05,
+        "fall_penalty": 5.0,
+        "conditions": "nominal,noisy,dropout,delay",
+        "episode_steps": 300,
+        "seed": 0,
+        "session": "./assets/walking_policy",
+        "train_seconds": 1558.6,
+        "check": {
+          "exo_off": 9.224709666034958,
+          "exo_off_plantarflexor": 0.7122594557800571,
+          "policy": 9.182514680010383,
+          "policy_plantarflexor": 0.6212398101769883,
+          "change_pct": -0.4574126184148068,
+          "plantarflexor_change_pct": -12.779001368733722
+        }
+      }
+    },
+    "weights/full_run1/p2_tcn.pt": {
+      "sha256": "68610da42d3e",
+      "bytes": 68773,
+      "meta": {
+        "kind": "plain",
+        "trained_on": "sim",
+        "val": {
+          "angle_rmse": 0.04151075708932513,
+          "velocity_rmse": 1.0205316533805253,
+          "stance_acc": 0.9409980700303281
+        },
+        "steps": 4000,
+        "episodes": 150,
+        "seed": 0
+      }
+    },
+    "weights/full_run1/c3_p2_tcn.zip": {
+      "sha256": "12d236b90650",
+      "bytes": 157746,
+      "meta": {
+        "peak": 0.3,
+        "train_perception": "p2_tcn",
+        "timesteps": 2000000,
+        "n_envs": 16,
+        "effort_scale": 9.251992329002416,
+        "plantarflexor_scale": 0.7252056360362338,
+        "reward": "mix",
+        "pf_weight": 0.5,
+        "smooth_penalty": 0.0,
+        "alive_bonus": 1.0,
+        "exo_penalty": 0.05,
+        "fall_penalty": 5.0,
+        "conditions": "nominal,noisy,dropout,delay",
+        "episode_steps": 300,
+        "seed": 0,
+        "session": "./assets/walking_policy",
+        "train_seconds": 2184.3,
+        "check": {
+          "exo_off": 9.224709666034958,
+          "exo_off_plantarflexor": 0.7122594557800571,
+          "policy": 9.23084820100177,
+          "policy_plantarflexor": 0.6526546505254484,
+          "change_pct": 0.0665444787862974,
+          "plantarflexor_change_pct": -8.368411927831884
+        }
+      }
+    },
+    "weights/full_run1/p3_c2_impedance.pt": {
+      "sha256": "b52b6fb81a42",
+      "bytes": 70691,
+      "meta": {
+        "kind": "control_aware",
+        "controller": "c2_impedance",
+        "peak": 0.3,
+        "trained_on": "sim",
+        "val": {
+          "angle_rmse": 0.04171980892901204,
+          "velocity_rmse": 1.0481246224758087,
+          "stance_acc": 0.9383788254755997
+        },
+        "gates": {
+          "ankle_encoder": 0.3433515429496765,
+          "foot_force_own": 0.2190880924463272,
+          "foot_force_contra": 0.14238043129444122,
+          "exo_command": 0.10997436940670013
+        },
+        "steps": 4000,
+        "episodes": 150,
+        "seed": 0
+      }
+    },
+    "weights/full_run1/c3_p1_ekf.zip": {
+      "sha256": "e22b5dd4faff",
+      "bytes": 157726,
+      "meta": {
+        "peak": 0.3,
+        "train_perception": "p1_ekf",
+        "timesteps": 2000000,
+        "n_envs": 16,
+        "effort_scale": 9.251992329002416,
+        "plantarflexor_scale": 0.7252056360362338,
+        "reward": "mix",
+        "pf_weight": 0.5,
+        "smooth_penalty": 0.0,
+        "alive_bonus": 1.0,
+        "exo_penalty": 0.05,
+        "fall_penalty": 5.0,
+        "conditions": "nominal,noisy,dropout,delay",
+        "episode_steps": 300,
+        "seed": 0,
+        "session": "./assets/walking_policy",
+        "train_seconds": 2022.8,
+        "check": {
+          "exo_off": 9.224709666034958,
+          "exo_off_plantarflexor": 0.7122594557800571,
+          "policy": 9.212111788470171,
+          "policy_plantarflexor": 0.6730331348477575,
+          "change_pct": -0.13656665652222647,
+          "plantarflexor_change_pct": -5.507307851650697
+        }
+      }
+    },
+    "weights/full_run1/p3_c1_gait.pt": {
+      "sha256": "5d3f16485d2f",
+      "bytes": 70581,
+      "meta": {
+        "kind": "control_aware",
+        "controller": "c1_gait",
+        "peak": 0.3,
+        "trained_on": "sim",
+        "val": {
+          "angle_rmse": 0.04231906840222142,
+          "velocity_rmse": 1.0349341361947528,
+          "stance_acc": 0.9422387648194099
+        },
+        "gates": {
+          "ankle_encoder": 0.3614175319671631,
+          "foot_force_own": 0.2426307201385498,
+          "foot_force_contra": 0.14691947400569916,
+          "exo_command": 0.12420189380645752
+        },
+        "steps": 4000,
+        "episodes": 150,
+        "seed": 0
+      }
+    }
+  },
+  "p3_gates": {
+    "c3_ppo": {
+      "ankle_encoder": 0.3251660168170929,
+      "foot_force_own": 0.1928573101758957,
+      "foot_force_contra": 0.1612415611743927,
+      "exo_command": 0.1269507110118866
+    },
+    "c2_impedance": {
+      "ankle_encoder": 0.3433515429496765,
+      "foot_force_own": 0.2190880924463272,
+      "foot_force_contra": 0.14238043129444122,
+      "exo_command": 0.10997436940670013
+    },
+    "c1_gait": {
+      "ankle_encoder": 0.3614175319671631,
+      "foot_force_own": 0.2426307201385498,
+      "foot_force_contra": 0.14691947400569916,
+      "exo_command": 0.12420189380645752
+    }
+  }
+}

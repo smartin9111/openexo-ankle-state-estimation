@@ -1,0 +1,67 @@
+{
+  "created": "2026-11-04 17:29:25",
+  "updated": "2026-11-04 17:29:25",
+  "steps": [
+    {
+      "argv": [
+        "./scripts/run_matrix.py",
+        "--env",
+        "sim",
+        "--session",
+        "./assets/walking_policy",
+        "--perceptions",
+        "",
+        "--controllers",
+        "c1_gait,c2_impedance",
+        "--conditions",
+        "nominal",
+        "--seeds",
+        "5",
+        "--steps",
+        "300",
+        "--peak",
+        "0.5",
+        "--out",
+        "./results/peak_sweep2/peak_0.5",
+        "--no-logs"
+      ],
+      "time": "2026-11-04 17:29:25"
+    }
+  ],
+  "project_git": "90ddd2b0d196a3a7d1bbf5774b94569bd7569c8f (+uncommitted changes)",
+  "simulator_git": "b1baf69da59dc6728515d0977cbc8fbf00b9225a",
+  "versions": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.0-211.68.2.el10_2.x86_64-x86_64-with-glibc2.39",
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "torch": "2.10.0+cu128",
+    "stable_baselines3": "2.9.2",
+    "mujoco": "3.4.0",
+    "gymnasium": "0.29.1"
+  },
+  "config": {
+    "env": "sim",
+    "conditions": [
+      "nominal"
+    ],
+    "seeds": 5,
+    "steps": 300,
+    "peak": 0.5,
+    "perceptions": [
+      "oracle"
+    ],
+    "controllers": [
+      "c0_zero",
+      "c1_gait",
+      "c2_impedance"
+    ],
+    "condition_definitions": {
+      "nominal": {
+        "encoder_std": 0.03
+      }
+    }
+  },
+  "weights": {}
+}

@@ -54,8 +54,8 @@ The sensors that tell it are noisy, drop out and arrive late. Two things are usu
 * Estimation accuracy under delay (C3): ankle-angle RMSE 0.18 rad (P1), 0.053 (P2), 0.049 (P3); stance F1 0.46 / 0.76 / 0.87.
 * **The PPO result is unstable across training seeds** (fall rates of one cell vary by up to 80 percentage points), so single-seed conclusions are unsafe. This is reported openly.
 
-<p align="center"><img src="docs/images/signals_delay_7s.png" width="780" alt="Controller input and output over time under sensor delay"></p>
-<p align="center"><em>What each controller receives and sends over 7 s under 100 ms sensor delay (true heel strikes marked).</em></p>
+<p align="center"><img src="docs/images/signals_c1_delay_est.png" width="780" alt="Sensor, estimate and command signals of P1, P2 and P3 with C1 under sensor delay"></p>
+<p align="center"><em>Sensor, estimate and command signals of three successful episodes (evaluation seed 3, 0 to 7 s) with the gait-based controller C1 under 100 ms sensor delay: the fixed EKF (P1) lags the true ankle angle, P2 and P3 follow it. All signals come from the plotted episode itself (<code>scripts/signal_figs_sensors.py</code>). Older figures that compare against a separate oracle rollout are in <code>docs/images/signals_*_7s.png</code> (<code>scripts/signal_figs.py</code>).</em></p>
 
 <p align="center"><img src="docs/images/p3_gates.png" width="420" alt="Learned sensor gates of P3 per controller"> <img src="docs/images/gait_cycle_profiles.png" width="420" alt="Exo torque over the gait cycle"></p>
 <p align="center"><em>Left: which sensor groups P3 keeps for each controller (learned gates). Right: when in the gait cycle each controller applies torque.</em></p>
@@ -78,6 +78,8 @@ src/environment/   MyoAssist + frozen human + exo, sensor model (noise, dropout,
 src/evaluation/    episode runner, metrics, statistics, tables, figures, video
 scripts/           pipeline entry points and analysis; tools/ small helpers; tests/ unit tests
 weights/full_run1/ trained P2, P3 (one per controller) and C3 weights of the main run
+results_summary/   per-episode results and statistics of the main matrices (M1 to M3) and all extra experiments
+HOW_TO_RUN.md      short how-to: install, tests, evaluate the trained models, retrain, submission ZIP
 docs/USAGE.md      full technical guide: running every step, results folder, reproducing the report
 ```
 
@@ -91,7 +93,7 @@ python -m unittest discover -s tests -p "*_unit.py" -t .      # 84 unit tests, n
 
 Running the simulator needs the frozen human walking policy. **It is not our work and is not included here.** It was trained
 by another student project (A. Lind-Thomsen and A. M. Ellegaard, [Prostetichs RL training](https://github.com/anders-lind/Prostetichs_RL_training))
-and has to be obtained from there. Put it in `assets/walking_policy`. Full instructions, every experiment command and the
+and has to be obtained from there. Put it in `assets/walking_policy`. A short how-to is in **[HOW_TO_RUN.md](HOW_TO_RUN.md)**; full instructions, every experiment command and the
 table that maps each number of the report to a script are in **[docs/USAGE.md](docs/USAGE.md)**.
 
 ## Credits

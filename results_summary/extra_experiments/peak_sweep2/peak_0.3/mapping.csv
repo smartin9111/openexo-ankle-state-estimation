@@ -1,0 +1,16 @@
+condition,perception,controller,seed,env,log_file,video_file,video_tile,perception_weights,controller_weights,angle_rmse,ctrl_dev_rmse,human_effort,fell
+nominal,oracle,c0_zero,0,sim,,,,,,0.0,0.0,9.232293039968573,False
+nominal,oracle,c1_gait,0,sim,,,,,,0.0,0.0,9.280200389676994,False
+nominal,oracle,c2_impedance,0,sim,,,,,,0.0,0.0,9.33735552819006,False
+nominal,oracle,c0_zero,1,sim,,,,,,0.0,0.0,9.206202809395148,False
+nominal,oracle,c1_gait,1,sim,,,,,,0.0,0.0,9.265913191102051,False
+nominal,oracle,c2_impedance,1,sim,,,,,,0.0,0.0,9.279783638331322,False
+nominal,oracle,c0_zero,2,sim,,,,,,0.0,0.0,9.27049539396154,False
+nominal,oracle,c1_gait,2,sim,,,,,,0.0,0.0,9.321713666605088,False
+nominal,oracle,c2_impedance,2,sim,,,,,,0.0,0.0,9.342901245392893,False
+nominal,oracle,c0_zero,3,sim,,,,,,0.0,0.0,9.2251905527465,False
+nominal,oracle,c1_gait,3,sim,,,,,,0.0,0.0,9.254149792865576,False
+nominal,oracle,c2_impedance,3,sim,,,,,,0.0,0.0,9.244302936672801,False
+nominal,oracle,c0_zero,4,sim,,,,,,0.0,0.0,9.24547448361674,False
+nominal,oracle,c1_gait,4,sim,,,,,,0.0,0.0,9.293863845291508,False
+nominal,oracle,c2_impedance,4,sim,,,,,,0.0,0.0,9.292339240813297,False
