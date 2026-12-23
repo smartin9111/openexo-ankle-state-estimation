@@ -18,3 +18,5 @@ plots/
 assets/
 data/p2_dataset_*.npz
 .pytest_cache/
+submission/
+submission.zip

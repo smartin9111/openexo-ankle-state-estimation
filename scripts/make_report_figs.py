@@ -1,4 +1,4 @@
-"""Redraw the report's fall-rate figure (Fig. 2) from the result files, no numbers typed by hand.
+"""Redraw the fall rates as a grouped bar chart (the report's Fig. 2 shows the same data as a heat map: scripts/report_figs.py).
 
   python scripts/make_report_figs.py --main results/full_run1_c3per2 --v2 results/full_run1_v2s0 --out results/report_figs
 

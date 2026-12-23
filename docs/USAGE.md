@@ -419,7 +419,8 @@ the PPO result varies by up to 80 points between training seeds (see the report)
 | Seed tables (PPO seeds, network seeds) | `scripts/analyze_c3_seeds.py` | `results/full_run1_*` |
 | Check of the typed seed-table numbers | `scripts/verify_report_tables.py` | outputs of the line above |
 | Oracle / exo-off rows, angle/velocity RMSE, stance F1, exact McNemar | `scripts/report_extras.py` | `results/full_run1_c3per2`, `full_run1_v2s0` |
-| Fall-rate figure | `scripts/make_report_figs.py` | the same two folders |
+| Report Fig. 2-4 (heat map, accuracy vs fall rate, seed variation); stored in `docs/report_figures/` | `scripts/report_figs.py results_summary/extra_experiments docs/report_figures` | `results_summary/extra_experiments` |
+| Fall rates as bar chart (older figure) | `scripts/make_report_figs.py` | the two matrix folders |
 | Input/output signal figure | `scripts/signal_figs.py` | per-step logs (`runs/*.npz`) |
 | Videos | `scripts/render_final_videos.sh` | main run weights |
 

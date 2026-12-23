@@ -11,7 +11,10 @@ The per-episode results of the report are in `results_summary/` (index: `results
 pip install numpy pandas scipy matplotlib
 R=results_summary; E=$R/extra_experiments
 
-# fall-rate heat map of the report (Fig. 2) and the plotted values
+# the report's Fig. 2 (fall-rate heat map), Fig. 3 (accuracy vs fall rate) and Fig. 4 (variation between training seeds)
+python scripts/report_figs.py $E /tmp/report_figures
+
+# the same fall rates as a grouped bar chart (older figure style)
 PYTHONPATH=. python scripts/make_report_figs.py --main $R/M3_full_run1_c3per2 --v2 $E/full_run1_v2s0 --out /tmp/report_figs
 
 # exact McNemar tests (P3 vs P1 / P1 v2 / P2, Holm), oracle and exo-off rows, accuracy tables (--no-f1 skips stance F1, which needs per-step logs)
