@@ -8,7 +8,7 @@ seeds x 15 cells = 750 episodes each). Per-step logs (`runs/`), videos and weigh
 |---|---|---|
 | `M1_full_run1` | M1 | one PPO policy trained on the true state, used with every estimator |
 | `M2_full_run1_c3per` | M2 | PPO trained on its own estimator's output for P1 and P2, oracle-trained for P3 |
-| `M3_full_run1_c3per2` | **M3, the main comparison** (Tables III and IV, Fig. 2) | PPO trained on its own estimator's output for P1, P2 and P3 (training seed 0) |
+| `M3_full_run1_c3per2` | **M3, the main comparison** (Tables IV and V, Fig. 2) | PPO trained on its own estimator's output for P1, P2 and P3 (training seed 0) |
 
 Each folder:
 
@@ -27,8 +27,8 @@ Each folder:
 | `full_run1_net1` ... `5` | estimator-network seeds 1 to 5 for P2 and P3, each with a newly trained PPO policy |
 | `full_run1_v2s0` ... `5` | improved EKF (P1 v2) with its PPO policy per training seed |
 | `full_run1_ekftuned` | EKF with only the encoder noise changed ("tuned EKF") |
-| `c3_seeds`, `c3_seeds5` | per-training-seed fall rates and P3-vs-P1/P2/P1 v2 sign-flip tests over the PPO seeds (Table V) |
-| `net_seeds_c1`, `_c2`, `_c3` | the same over the estimator-network seeds (Table VI) |
+| `c3_seeds`, `c3_seeds5` | per-training-seed fall rates and P3-vs-P1/P2/P1 v2 sign-flip tests over the PPO seeds (Table VI, left half; intervals in Table VII) |
+| `net_seeds_c1`, `_c2`, `_c3` | the same over the estimator-network seeds (Table VI, right half; intervals in Table VII) |
 | `report_extras` | exact McNemar tests, oracle and exo-off rows, accuracy tables, check of the typed numbers (`verify.txt`) |
 | `peak_sweep2` | preliminary sweep of the peak command (0.3, 0.4, 0.5) with oracle perception |
 

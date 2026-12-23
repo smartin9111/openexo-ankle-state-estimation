@@ -1,53 +1,62 @@
 # How to run
 
-The code has three levels of use; start with A.
+Three levels of use; start with A. The full guide (every step, results folder, table "report item -> script") is `docs/USAGE.md`.
 
-### A. Check the report's numbers and figures (no simulator, about 2 minutes)
+### A. Re-compute the report's statistics and figure (no simulator, about 2 minutes)
 
-All evaluation tables behind the report are in `results/` (index: `results/README.md`). Needs only `pandas`, `scipy`, `matplotlib`, `numpy`
-(`pip install pandas scipy matplotlib numpy`); no MuJoCo, MyoAssist or GPU.
-
-```bash
-python scripts/pooled_analysis.py        # exact permutation tests, Holm, equivalence, noise budget -> results/analysis/*.csv, noise_budget.txt
-python scripts/make_report_figures.py    # -> results/figures/final/*.png (figures of the report)
-python scripts/check_report_numbers.py   # recomputes the numbers quoted in the report; prints how many agree (171 of 171)
-```
-
-### B. Run the simulation code locally (smoke test, one machine)
-
-Needs the setup in the main `README.md` (MyoAssist clone + `uv`). A Stage-1 checkpoint (the trained human) is not in the repository because checkpoints are git-ignored;
-train it with `scripts/ucloud/stage1.sh` (about 2.5 h on 96 cores) or ask the authors.
+The per-episode results of the report are in `results_summary/` (index: `results_summary/README.md`). This needs only `numpy`, `pandas`,
+`scipy` and `matplotlib`; no MuJoCo, MyoAssist, GPU or walking policy. Run from the repository root:
 
 ```bash
-pytest                                                        # unit tests
-SESSION=<stage-1 session> bash scripts/pilots/run_pilots.sh   # pilot checks, see scripts/pilots/README.md
-python scripts/train_stage2.py --stage1-session <myoassist>/rl_train/results/train_session_<stamp> \
-       --cond P2 --controller gru --seed 0 --smoke            # plumbing check: 256 steps
-python scripts/train_stage2.py --stage1-session <...> --cond P2 --controller gru --seed 0 \
-       --timesteps 10000000 --num-envs 32 --amp-lo 0.02 --amp-hi 0.06     # one real Stage-2 run (C2 + preview), 2-4 h
-python scripts/eval_stage2.py --runs <run dir> --episodes 20 --terrain-seeds 1,2,3 --out eval_stage2   # held-out evaluation
+pip install numpy pandas scipy matplotlib
+R=results_summary; E=$R/extra_experiments
+
+# fall-rate heat map of the report (Fig. 2) and the plotted values
+PYTHONPATH=. python scripts/make_report_figs.py --main $R/M3_full_run1_c3per2 --v2 $E/full_run1_v2s0 --out /tmp/report_figs
+
+# exact McNemar tests (P3 vs P1 / P1 v2 / P2, Holm), oracle and exo-off rows, accuracy tables (--no-f1 skips stance F1, which needs per-step logs)
+PYTHONPATH=. python scripts/report_extras.py --main $R/M3_full_run1_c3per2 --v2 $E/full_run1_v2s0 --out /tmp/report_extras --no-f1
+
+# six PPO training seeds: per-seed fall rates and exact sign-flip tests (P3 vs P1 and P2)
+PYTHONPATH=. python scripts/analyze_c3_seeds.py --out /tmp/c3_seeds --runs s0=$R/M3_full_run1_c3per2 \
+    s1=$E/full_run1_c3seed1 s2=$E/full_run1_c3seed2 s3=$E/full_run1_c3seed3 s4=$E/full_run1_c3seed4 s5=$E/full_run1_c3seed5
 ```
 
-`--cond P1|P2` selects without / with terrain preview, `--controller mlp|gru` selects C1 / C2 (`docs/controllers.md`).
+The results of the same analyses, as used in the report, are already stored in `results_summary/extra_experiments/` (`report_extras/`, `c3_seeds5/`, `net_seeds_c*/`).
+The network-seed and P1 v2 variants of the seed analysis are listed in `scripts/run_extra2.sh` and `scripts/run_extra3.sh`.
 
-### C. Reproduce all training runs of the report (UCloud, 64+ cores)
+### B. Install and run the unit tests (no walking policy needed)
 
-Every run needs 2-4 hours; the report used 136 runs. The complete command sequence, in the order we ran it:
+```bash
+uv venv --python 3.12 .venv && source .venv/bin/activate
+uv pip install -e .          # installs MyoAssist (pinned commit b1baf69) and MuJoCo 3.4
+python -m unittest discover -s tests -p "*_unit.py" -t .      # unit tests, no simulator needed
+```
 
-1. `docs/ucloud.md` - workspace, `scripts/ucloud/setup_ucloud.sh`, Stage 1 (`stage1.sh measure`, then `stage1.sh full`).
-2. Main grid (sensor levels x P1/P2 x C1/C2 x seeds): `STAGE1=<stage-1 session> bash scripts/ucloud/noise_grid.sh` (`DRY=1` only prints the job list).
-3. Single-factor runs (preview range, noise / delay / dropout alone, GRU window and width): `EXPS="horizon factors gru dropout" bash scripts/ucloud/exp_grid.sh`.
-4. Evaluation: `scripts/ucloud/eval_noise.sh` and `scripts/ucloud/eval_exp.sh` (they write the `stage2_eval.csv` files that are in `results/stage2_eval/`).
-5. Analyses: `scripts/gru_ablation.py`, `scripts/hold_last_eval.py`, `scripts/rollout_log.py`, `scripts/rollout_events.py`, then level A above.
-   Exact arguments of steps 2-5: `docs/experiments_round2.md`.
+### C. Run the simulation (needs the frozen human walking policy)
 
-## Design and configuration files
+The walking policy is **not our work and is not included**. It was trained by A. Lind-Thomsen and A. M. Ellegaard
+([Prostetichs RL training](https://github.com/anders-lind/Prostetichs_RL_training)) and provided by the course supervisor. Put it in
+`assets/walking_policy` (it must contain `session_config.json` and the model checkpoint). Clone MyoAssist at commit `b1baf69` next to this repository
+and run from the MyoAssist clone:
 
-| File | What it describes |
-|---|---|
-| `configs/experiments/p1c1.yaml`, `p1c2.yaml`, `p2c1.yaml`, `p2c2.yaml` | The four design cells (perception, controller, training settings). They document the design; the runs themselves are launched with the command-line flags above and these files are not read by the code. Their `stage1_config` entry is historical, the Stage-1 config actually used is `stage1_flat_final.json`. |
-| `configs/experiments/stage1_flat_final.json` | MyoAssist training config of Stage 1 (used by `scripts/ucloud/stage1.sh`); `history/` and the older `stage1_flat_osl*.json` document the road to it. |
-| `docs/architecture.md` | package layout, import rules, observation layout |
-| `docs/controllers.md`, `docs/sensor_imperfections.md` | the C1 / C2 controllers, noise / delay / dropout model |
-| `docs/design_decisions.md`, `docs/stage1_findings.md`, `docs/stage2.md` | agreed design choices and the evidence for them |
-| `docs/ucloud.md`, `docs/experiments_round2.md` | how the runs were executed |
+```bash
+cd ~/myoassist
+export PYTHONPATH=.:/path/to/this/repo ; P=/path/to/this/repo ; PY=$P/.venv/bin/python
+# quick check of the whole chain (a few minutes; the numbers are NOT results)
+$PY $P/scripts/run_pipeline.py --preset quick --session $P/assets/walking_policy --out $P/results/quick
+# evaluate the trained models of the report (weights/full_run1/) in the real simulation: see docs/USAGE.md, "Running the steps by hand" (scripts/run_matrix.py)
+# retrain everything (hours; set --n-envs to the number of cores)
+$PY $P/scripts/run_pipeline.py --preset full --session $P/assets/walking_policy --out $P/results/full --peak 0.3 --n-envs 8
+```
+
+Each run writes `results/<run>/index.md` (start here), `report.md` (tables), `summary.csv` (one row per episode) and `figures/`.
+Retraining gives different numbers than the report, because the PPO result varies by up to 80 percentage points between training seeds.
+The extra experiments (PPO seeds, network seeds, improved EKF) are `scripts/run_extra.sh`, `run_extra2.sh`, `run_extra3.sh`; all reported runs were done on UCloud.
+
+### Submission ZIP
+
+```bash
+REPORT=/path/to/report.pdf bash scripts/make_submission_zip.sh     # run from the repository root after committing; uses tracked files only
+unzip -l submission.zip                                            # check: no walking policy, no assets/, no .git
+```

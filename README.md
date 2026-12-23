@@ -48,9 +48,9 @@ The sensors that tell it are noisy, drop out and arrive late. Two things are usu
 
 * The reference rows work: with perfect state or with the exo off the human **never falls** (0 % in every condition).
 * The **plain EKF is fragile under sensor delay**: with the fixed EKF the human falls in 0 % / 60 % / 90 % of the episodes with C1 / C2 / C3.
-* With the **PPO controller (C3)**, the control-aware **P3 falls less than the EKF** (McNemar, discordant episodes 7:0 under delay and 9:0 under the harsh condition; both significant after Holm correction; not significant with noise only).
+* With the **PPO controller (C3)**, the control-aware **P3 falls less than the EKF** (McNemar, discordant episodes 7:0 under delay and 9:0 under the harsh condition; both significant after Holm correction over the two comparators P1 and P2; not significant with noise only).
 * **P3 does not beat the ordinary TCN (P2).** Pooled over C3 the discordant episodes are 9:10 (p = 1.0). The gain over the EKF comes mostly from a *learned, latency-aware estimator*, not clearly from the control-aware loss.
-* Against a stronger, latency-compensating EKF (P1 v2), P3 does not win with C1 or C2; with the PPO controller it still falls less (noisy and harsh 7:0, significant after Holm correction).
+* Against a stronger, latency-compensating EKF (P1 v2), P3 does not win with C1 or C2; with the PPO controller it still falls less (noisy and harsh 7:0; exploratory, because P1 v2 was developed on the same evaluation seeds: unadjusted p = 0.016, Holm over the three comparators 0.047 and 0.031).
 * Estimation accuracy under delay (C3): ankle-angle RMSE 0.18 rad (P1), 0.053 (P2), 0.049 (P3); stance F1 0.46 / 0.76 / 0.87.
 * **The PPO result is unstable across training seeds** (fall rates of one cell vary by up to 80 percentage points), so single-seed conclusions are unsafe. This is reported openly.
 

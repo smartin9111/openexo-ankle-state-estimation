@@ -96,7 +96,7 @@ def main():
                                       ("nominal", "p1_ekf", "nominal 10 to 80 (any estimator)"), ("nominal", "p2_tcn", ""),
                                       ("nominal", "p3_aware", ""), ("noisy", "p3_aware", "")])
     if a.net:
-        check_table(a.net, NET, "network seeds (Table VII)")
+        check_table(a.net, NET, "network seeds (Table VI)")
         ranges(a.net, "network seeds", [("harsh", "p2_tcn", "P2 combined 10 to 100"), ("noisy", "p3_aware", "P3 noisy 10 to 100")])
     for key, folder in (("c1", a.net_c1), ("c2", a.net_c2)):
         if folder:
